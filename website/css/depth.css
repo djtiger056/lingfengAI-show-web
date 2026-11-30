@@ -1,0 +1,123 @@
+/* Subtle depth and motion accents for the existing product showcase. */
+.hero-phone-demo {
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.hero-stage-portrait,
+.hero-phone-viewport,
+.hero-stage-orb,
+.hero-stage-badge {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.hero-stage-orb,
+.hero-stage-badge,
+.hero-role-option,
+.feature-visual,
+.schedule-scene,
+.moments-scene,
+.voice-visual,
+.memory-sheet,
+.notification,
+.voice-bubble {
+  transition:
+    translate 380ms cubic-bezier(.2, .75, .25, 1),
+    box-shadow 380ms cubic-bezier(.2, .75, .25, 1),
+    border-color 260ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.motion-ready .hero-stage-portrait {
+    animation: depth-portrait-drift 8s ease-in-out infinite;
+    animation-delay: -2.4s;
+  }
+
+  html.motion-ready .hero-phone-viewport {
+    animation: depth-phone-drift 7s ease-in-out infinite;
+    animation-delay: -1s;
+  }
+
+  html.motion-ready .hero-stage-orb {
+    animation: depth-orb-drift 6s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+
+  .hero-stage-portrait:hover,
+  .hero-stage-portrait:focus-visible {
+    box-shadow: 0 36px 72px #2b3d3333, 0 0 0 7px #fbf8f2, 0 0 0 8px #e7e0d4;
+  }
+
+  .hero-phone-viewport:hover,
+  .hero-phone-viewport:focus-within {
+    translate: 0 -4px;
+    box-shadow:
+      0 0 0 5px #fbfdf9,
+      0 0 0 6px #c6d2c5,
+      0 0 0 10px #ffffff9e,
+      0 24px 46px #1f2d2750;
+  }
+
+  .hero-stage-orb:hover,
+  .hero-stage-badge:hover {
+    translate: 0 -4px;
+  }
+
+  .hero-role-option:hover {
+    translate: 0 -3px;
+  }
+
+  .feature-visual:hover,
+  .schedule-scene:hover,
+  .moments-scene:hover,
+  .voice-visual:hover {
+    translate: 0 -4px;
+  }
+
+  .memory-sheet,
+  .notification,
+  .voice-bubble {
+    translate: 0 0;
+  }
+
+  .feature-visual:hover .memory-sheet,
+  .feature-visual:hover .notification,
+  .voice-visual:hover .voice-bubble {
+    translate: 0 -3px;
+  }
+}
+
+@keyframes depth-portrait-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+
+@keyframes depth-phone-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 5px; }
+}
+
+@keyframes depth-orb-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage-portrait,
+  .hero-phone-viewport,
+  .hero-stage-orb,
+  .hero-stage-badge,
+  .hero-role-option,
+  .feature-visual,
+  .schedule-scene,
+  .moments-scene,
+  .voice-visual,
+  .memory-sheet,
+  .notification,
+  .voice-bubble {
+    animation: none !important;
+    transition: none !important;
+    translate: none !important;
+  }
+}
