@@ -34,7 +34,7 @@
     const groupStatus = document.getElementById('communityGroupStatus');
     [
       ['communityGroupNumber', 'copyCommunityGroup', '群号', '群号已复制，打开 QQ 搜索即可申请加入。'],
-      ['communityWechatNumber', 'copyCommunityWechat', '微信号', '微信号已复制，打开微信搜索即可添加好友。'],
+      ['communityQqNumber', 'copyCommunityQq', 'QQ号', 'QQ号已复制，打开 QQ 搜索即可添加好友。'],
     ].forEach(([inputId, buttonId, label, successMessage]) => {
       const number = document.getElementById(inputId);
       const copyButton = document.getElementById(buttonId);
