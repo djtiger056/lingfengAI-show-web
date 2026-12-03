@@ -887,14 +887,6 @@ html.luxe-on .faq-list details > p a {
   text-underline-offset: 3px;
 }
 
-html.luxe-on .role-poster-hint {
-  min-height: 44px;
-  padding: 8px 0;
-  font-size: 14px;
-  color: var(--action-deep);
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
 html.luxe-on .download-brand small,
 html.luxe-on .resources p,
 html.luxe-on .resources small,
@@ -908,7 +900,6 @@ html.luxe-on .install-steps li { align-items: flex-start; gap: 16px; }
 html.luxe-on .install-steps strong { font-size: 14px; color: var(--luxe-ink); }
 html.luxe-on .install-steps p { font-size: 13px; color: var(--text-secondary); }
 html.luxe-on .resources > a { min-height: 64px; font-size: 14px; color: var(--text-secondary); }
-.poster-viewer-toolbar button { min-height: 44px; }
 .footer-column a { display: inline-flex; align-items: center; min-height: 36px; }
 html.luxe-on .footer-column { font-size: 13px; }
 html.luxe-on .footer-column h2 { font-size: 12px; }
@@ -947,7 +938,6 @@ html.luxe-on .footer-column h2 { font-size: 12px; }
   html.luxe-on .faq-list details > p { font-size: 14px; }
   html.luxe-on .mobile-action-bar small { font-size: 12px; color: var(--text-subtle); }
   html.accent-on.luxe-on .mobile-action-bar .button { min-height: 44px; font-size: 13px; }
-  .poster-viewer-toolbar { flex-wrap: wrap; }
 }
 
 /* Keep the memory example on an unrotated, opaque text surface. */

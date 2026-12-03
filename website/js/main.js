@@ -51,6 +51,111 @@
         }
       });
     });
+
+    const toggle = document.getElementById('communityToggle');
+    const panel = document.getElementById('communityPanel');
+    const positionControls = document.getElementById('communityPosition');
+    let heightPosition = .86;
+    let drag;
+    let suppressPointerClick = false;
+
+    function setCommunityOpen(open) {
+      if (!open && panel.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    }
+
+    function syncCommunityLayout() {
+      delete community.dataset.dragging;
+      drag = null;
+      if (mobile.matches) {
+        community.dataset.side ||= 'right';
+        toggle.hidden = false;
+        positionControls.hidden = false;
+        setCommunityOpen(false);
+      } else {
+        panel.hidden = false;
+        if (document.activeElement === toggle || positionControls.contains(document.activeElement)) {
+          document.getElementById('copyCommunityGroup').focus({ preventScroll: true });
+        }
+        toggle.hidden = true;
+        positionControls.hidden = true;
+      }
+    }
+
+    function setCommunityHeight(position) {
+      heightPosition = Math.max(0, Math.min(1, position));
+      community.style.setProperty('--community-height-position', heightPosition);
+    }
+
+    positionControls.querySelectorAll('[data-community-shift]').forEach(button => {
+      button.addEventListener('click', () => {
+        setCommunityHeight(heightPosition + Number(button.dataset.communityShift) * .15);
+      });
+    });
+    document.getElementById('communitySwitchSide').addEventListener('click', () => {
+      community.dataset.side = community.dataset.side === 'left' ? 'right' : 'left';
+    });
+
+    toggle.addEventListener('click', event => {
+      if (suppressPointerClick && event.detail !== 0) {
+        suppressPointerClick = false;
+        return;
+      }
+      setCommunityOpen(panel.hidden);
+    });
+    toggle.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      const bounds = toggle.getBoundingClientRect();
+      suppressPointerClick = false;
+      drag = {
+        id: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        grabX: event.clientX - bounds.left,
+        grabY: event.clientY - bounds.top,
+        moved: false,
+      };
+      toggle.setPointerCapture(event.pointerId);
+    });
+    toggle.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId) return;
+      if (!drag.moved) {
+        if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 7) return;
+        drag.moved = true;
+        community.dataset.dragging = '';
+        setCommunityOpen(false);
+      }
+      const bounds = community.getBoundingClientRect();
+      const availableWidth = bounds.width - toggle.offsetWidth;
+      const left = Math.max(0, Math.min(availableWidth, event.clientX - drag.grabX - bounds.left));
+      const availableHeight = Math.max(1, bounds.height - toggle.offsetHeight);
+      community.style.setProperty('--community-drag-left', left + 'px');
+      setCommunityHeight((event.clientY - drag.grabY - bounds.top) / availableHeight);
+      drag.side = left < availableWidth / 2 ? 'left' : 'right';
+    });
+
+    function endCommunityDrag(event) {
+      if (drag?.id !== event.pointerId) return;
+      if (drag.moved) {
+        if (event.type === 'pointerup') community.dataset.side = drag.side;
+        suppressPointerClick = true;
+      }
+      delete community.dataset.dragging;
+      drag = null;
+    }
+
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => {
+      toggle.addEventListener(type, endCommunityDrag);
+    });
+    document.addEventListener('click', event => {
+      if (mobile.matches && !panel.hidden && !community.contains(event.target)) setCommunityOpen(false);
+    });
+    community.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches && !panel.hidden) setCommunityOpen(false);
+    });
+    mobile.addEventListener('change', syncCommunityLayout);
+    syncCommunityLayout();
   }
 
   const voiceButton = document.getElementById('dailyVoiceButton');

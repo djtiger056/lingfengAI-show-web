@@ -704,8 +704,7 @@ html.accent-on .aside-label{
 }
 
 /* 圆形箭头按钮：资源卡 / FAQ 展开 / 下载引导统一成参考图圆形箭头 */
-html.accent-on .resources > a,
-html.accent-on .role-poster-hint{
+html.accent-on .resources > a{
   transition:transform .3s;
 }
 html.accent-on .resources > a > span:last-child{

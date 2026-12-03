@@ -8,8 +8,6 @@
   const slides = [...root.querySelectorAll('.role-slide')];
   const pages = [...root.querySelectorAll('[data-carousel-page]')];
   const play = root.querySelector('[data-carousel-play]');
-  const hint = document.querySelector('.role-poster-hint');
-  const viewer = document.getElementById('posterViewer');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const status = root.querySelector('.carousel-status');
   const timing = root.querySelector('[data-carousel-timing]');
@@ -22,13 +20,12 @@
   let keyboardFocus = false;
   let paused = reduced.matches;
   let gesture = null;
-  let suppressClickUntil = 0;
 
   function schedule() {
     clearTimeout(timer);
     progress?.cancel();
     root.dataset.playing = 'false';
-    if (paused || !visible || hovered || keyboardFocus || gesture || document.hidden || viewer?.open) return;
+    if (paused || !visible || hovered || keyboardFocus || gesture || document.hidden) return;
     root.dataset.playing = 'true';
     if (!reduced.matches) {
       progress = pages[index].querySelector('i').animate(
@@ -53,7 +50,6 @@
       if (i === index) page.setAttribute('aria-current', 'true');
       else page.removeAttribute('aria-current');
     });
-    hint.href = slides[index].href;
     root.querySelector('[data-carousel-count]').textContent = String(index + 1).padStart(2, '0');
     root.querySelector('[data-carousel-count]').nextSibling.textContent = ` / ${String(slides.length).padStart(2, '0')} `;
     root.querySelector('[data-carousel-caption]').textContent = slides[index].dataset.title;
@@ -77,8 +73,6 @@
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
       event.preventDefault();
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? slides.length - 1 : index + (event.key === 'ArrowRight' ? 1 : -1);
-      // Keep focus visible when the currently focused photo slides away.
-      if (document.activeElement.classList.contains('role-slide')) pages[(next + slides.length) % slides.length].focus();
       show(next, true);
     } else schedule();
   });
@@ -105,18 +99,12 @@
     const dy = event.changedTouches[0].clientY - gesture.y;
     gesture = null;
     if (Math.abs(dx) > Math.max(40, viewport.clientWidth * .12) && Math.abs(dx) > Math.abs(dy) * 1.3) {
-      suppressClickUntil = performance.now() + 700;
       show(index + (dx < 0 ? 1 : -1), true);
     } else schedule();
   }, { passive: true });
   viewport.addEventListener('touchcancel', () => { gesture = null; schedule(); }, { passive: true });
-  viewport.addEventListener('click', event => {
-    if (performance.now() < suppressClickUntil) { event.preventDefault(); event.stopPropagation(); }
-  }, true);
-  viewport.addEventListener('dragstart', event => event.preventDefault());
 
   document.addEventListener('visibilitychange', schedule);
-  if (viewer) new MutationObserver(schedule).observe(viewer, { attributes: true, attributeFilter: ['open'] });
   reduced.addEventListener('change', () => { paused = reduced.matches; updatePlay(); });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => {

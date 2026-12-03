@@ -29,7 +29,6 @@ html.accent-on.luxe-on .role-carousel .role-poster:hover {
   box-shadow: none;
   transform: none;
 }
-.role-carousel .role-poster:focus-visible { outline-offset: -5px; }
 .role-carousel .role-poster img { width: 100%; height: 100%; object-fit: contain; user-select: none; }
 .role-carousel-controls { padding-top: 18px; }
 .role-carousel-bar { display: flex; align-items: center; justify-content: center; gap: 12px; }
@@ -68,7 +67,6 @@ html.accent-on.luxe-on .role-carousel .role-poster:hover {
   #screens { padding-block: 28px; }
   #screens .role-showcase { gap: 20px; }
   #screens .role-showcase-copy h2 { margin-block: 12px; }
-  #screens .role-poster-hint { margin-top: 12px; }
   .role-carousel { width: min(390px, 100%); }
   .role-carousel-viewport { width: min(100%, max(216px, calc(56.25svh - 180px))); }
 }

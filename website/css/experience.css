@@ -1172,22 +1172,13 @@ h3{
   font-size:14px;
   line-height:2.1
 }
-.role-poster-hint{
-  display:inline-flex;
-  align-items:center;
-  gap:12px;
-  margin-top:32px;
-  color:#597465;
-  font-size:12px
-}
 .role-poster{
   display:block;
   min-width:0;
   overflow:hidden;
   border-radius:24px;
   background:#3a3938;
-  box-shadow:0 18px 44px #4540351a;
-  cursor:zoom-in
+  box-shadow:0 18px 44px #4540351a
 }
 .role-poster img{
   display:block;
@@ -1205,9 +1196,6 @@ h3{
   }
   .role-showcase-copy h2{
     margin:18px 0
-  }
-  .role-poster-hint{
-    margin-top:18px
   }
   .role-poster{
     width:min(440px,100%);
